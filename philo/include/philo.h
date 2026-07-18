@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:25:24 by mosakura          #+#    #+#             */
-/*   Updated: 2026/05/16 23:46:49 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/07/18 15:33:03 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,13 @@ struct s_table
 	t_philo			*philos;
 };
 
+typedef	enum e_time_code
+{
+	SECOND,
+	MILLISECOND,
+	MICROSECOND,
+}	t_time_code;
+
 void		error_message(char *error);
 const char	input_validation(const char *str);
 inline bool		is_space(char c);
@@ -88,5 +95,12 @@ void	ft_thread(pthread_t *thread, void *(*foo)(void *), void *data, t_opcode opc
 void	ft_mutex(pthread_mutex_t *mutex, t_opcode opcode);
 void    parse_input(t_table *table, char **argv);
 void	data_init(t_table *table);
+void set_bool(pthread_mutex_t *mutex, bool *dest, bool value);
+bool get_bool(pthread_mutex_t *mutex, bool *value);
+void set_long(pthread_mutex_t *mutex, long *dest, long value);
+long get_long(pthread_mutex_t *mutex, long *value);
+bool simulation_finished(t_table *table);
+void sync_all_threads(t_table *table);
+long gettime(t_time_code time_code);
 
 #endif
