@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 16:25:55 by mosakura          #+#    #+#             */
-/*   Updated: 2026/05/15 20:59:04 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/11/20 15:30:52 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	mutex_error(int status, t_opcode opcode)
 		handle_esrch(opcode);
 }
 
-void    error_message(char *error)
+void    error_message(char *error) //fix exit issues
 {
     printf("%s\n", error);
     exit(1);
