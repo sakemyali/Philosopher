@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:25:24 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 23:57:11 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:01:46 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,5 +125,6 @@ void		eat(t_philo *philo);
 void		thinking(t_philo *philo, bool pre_simulation);
 void		de_synchronize_philos(t_philo *philo);
 void		monitor_dinner(t_table *table);
+void		clean_table(t_table *table, long forks, long philos);
 
 #endif
