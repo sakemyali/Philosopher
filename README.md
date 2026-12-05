@@ -1,6 +1,6 @@
-# Philosophers Dining Problem
-
 *This project has been created as part of the 42 curriculum by mosakura*
+
+# Philosophers Dining Problem
 
 ## Description
 
@@ -8,7 +8,7 @@ This project implements a solution to the classic **Dining Philosophers Problem*
 
 ### Problem Overview
 
-In this scenario, multiple philosophers sit around a circular table with a bowl of rice in the center and one fork placed between each pair of adjacent philosophers. Each philosopher needs to:
+In this scenario, multiple philosophers sit around a circular table with a bowl of spaghetti in the center and one fork placed between each pair of adjacent philosophers. Each philosopher needs to:
 1. **Think** for a certain amount of time
 2. **Eat** when they have access to two forks (one on each side)
 3. **Sleep** after eating
@@ -34,17 +34,18 @@ cd philo
 make
 ```
 
-This will generate an executable named `philosopher`.
+This will generate an executable named `philo`.
 
 ### Execution
 
 Run the program with the following syntax:
 
 ```bash
-./philo <time_to_die> <time_to_eat> <time_to_sleep> [number_of_times_each_philosopher_must_eat]
+./philo <number_of_philosophers> <time_to_die> <time_to_eat> <time_to_sleep> [number_of_times_each_philosopher_must_eat]
 ```
 
 **Arguments:**
+- `number_of_philosophers` — The number of philosophers, and also the number of forks
 - `time_to_die` — Time in milliseconds after which a philosopher dies if they haven't eaten
 - `time_to_eat` — Time in milliseconds it takes a philosopher to eat
 - `time_to_sleep` — Time in milliseconds a philosopher sleeps after eating
@@ -53,14 +54,15 @@ Run the program with the following syntax:
 **Example:**
 
 ```bash
-./philo 800 200 200 5
+./philo 5 800 200 200 7
 ```
 
 This creates a simulation where:
+- Five philosophers sit at the table with five forks
 - Each philosopher dies if they don't eat within 800ms
 - Each meal takes 200ms
 - Each philosopher sleeps for 200ms after eating
-- The simulation ends once each philosopher has eaten 5 times
+- The simulation ends once each philosopher has eaten 7 times
 
 ### Cleaning Up
 
@@ -86,9 +88,14 @@ make re
 
 The solution uses the following synchronization mechanisms:
 
-- **Mutexes**: Protects the forks (shared resources) from simultaneous access
-- **Threads**: Each philosopher runs in its own thread for concurrent execution
-- **System Time**: Uses `gettimeofday()` to track elapsed time and manage simulation events
+- **Threads**: Each philosopher runs in its own thread, and the main thread acts as the monitor
+- **Fork mutexes**: Each fork is protected by its own mutex
+- **Fork order**: Odd and even philosophers pick up their forks in opposite order, so a circular wait (deadlock) cannot happen
+- **Meal mutex**: Each philosopher has a mutex protecting the time of their last meal and whether they are full, read by the monitor
+- **Monitor**: Checks every philosopher about every 0.5 ms and prints the death within the 10 ms limit
+- **Write mutex**: Every log line is printed under one mutex, and the death message ends the simulation inside it, so no line can follow it
+- **Desynchronization**: With an even count, even philosophers start half a meal later; with an odd count, philosophers think for part of `2 * time_to_eat - time_to_sleep` so nobody grabs a fork before their turn
+- **System Time**: Uses `gettimeofday()` and a precise sleep that sleeps half of the remaining time, then waits out the last millisecond
 
 ## Resources
 
