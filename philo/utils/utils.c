@@ -6,11 +6,11 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:56:40 by mosakura          #+#    #+#             */
-/*   Updated: 2026/07/18 15:32:35 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:42:03 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "philo.h"
+#include "../include/philo.h"
 
 inline bool	is_digit(char c)
 {
@@ -22,24 +22,47 @@ inline bool	is_space(char c)
     return ((c >= 9 && c <= 13) || c == 32);
 }
 
-void sync_all_threads(t_table *table)
+void spin_lock(t_table *table)
 {
-    while (!get_bool(&table->table_mutex, &table->all_threads_ready));
+    while (!get_bool(&table->table_mutex, &table->all_threads_ready))
+        ;
 }
 
-long gettime(t_time_code time_code)
+long    get_time(t_time_code time_code)
 {
-    struct timeval  tv;
-
-    if(gettimeofday(&tv, NULL))
-        error_message("gettimeofday failed\n");
-    if(time_code == SECOND)
-        return (tv.tv_sec + (tv.tv_usec / 1e6));
-    else if(time_code == MILLISECOND == time_code)
-        return ((tv.tv_sec * 1e3) + (tv.tv_usec / 1e3));
-    else if (MICROSECOND == time_code)
-        return ((tv.tv_sec * 1e6) + tv.tv_usec);
+    struct timeval  timeval;
+    if (gettimeofday(&timeval, NULL))
+        error_message("gettimeofday failed.\n");
+    if (time_code == SECOND)
+        return (timeval.tv_sec + (timeval.tv_usec / 1e6));
+    else if (time_code == MILLISECOND)
+        return ((timeval.tv_sec * 1e3) + (timeval.tv_usec / 1e3));
+    else if (time_code == MICROSECOND)
+        return ((timeval.tv_sec * 1e6) + timeval.tv_usec);
     else
-        error_message("gettime input wrong\n");
-    return (1);
+        error_message("Wrong input to gettime!\n");
+    return (27);
+}
+
+void    ft_usleep(long usec, t_table *table)
+{
+    long    start;
+    long    elapsed;
+    long    remaining;
+
+    start = get_time(MICROSECOND);
+    while(get_time(MICROSECOND) - start < usec)
+    {
+        if (simulation_end(table))
+            break;
+        elapsed = get_time(MICROSECOND) - start;
+        remaining = usec - elapsed;
+        if (remaining > 1e3)
+            u_sleep(usec / 2);
+        else
+        {
+            while (get_time(MICROSECOND) - start < usec)
+                ;
+        }
+    }
 }
