@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 00:50:41 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 00:53:47 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:58:12 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,18 +47,41 @@ typedef enum e_time_code
 	MICROSECOND,
 }			t_time_code;
 
-typedef struct s_table
+typedef enum e_philo_status
 {
-	long	philo_n;
-	long	time_to_die;
-	long	time_to_eat;
-	long	time_to_sleep;
-	long	n_limit_meals;
-	pid_t	*pids;
-	sem_t	*forks;
-	sem_t	*write_sem;
-	sem_t	*take_sem;
-}			t_table;
+	EATING,
+	SLEEPING,
+	THINKING,
+	TAKE_FIRST_FORK,
+	TAKE_SECOND_FORK,
+	DIED,
+}			t_philo_status;
+
+typedef struct s_table	t_table;
+
+typedef struct s_philo
+{
+	int			id;
+	long		meals_counter;
+	bool		full;
+	long		last_meal_time;
+	t_table		*table;
+}				t_philo;
+
+struct s_table
+{
+	long		philo_n;
+	long		time_to_die;
+	long		time_to_eat;
+	long		time_to_sleep;
+	long		n_limit_meals;
+	long		start_simulation;
+	pid_t		*pids;
+	sem_t		*forks;
+	sem_t		*write_sem;
+	sem_t		*take_sem;
+	t_philo		philo;
+};
 
 int			error_message(char *error);
 const char	*input_validation(const char *str);
@@ -72,5 +95,9 @@ int			ft_sem(sem_t *sem, t_opcode opcode);
 sem_t		*open_sem(const char *name, unsigned int value);
 int			data_init(t_table *table);
 void		clean_table(t_table *table);
+void		write_philo_status(t_philo_status status, t_philo *philo);
+void		eat(t_philo *philo);
+void		philo_process(t_table *table, int id);
+int			start_dinner(t_table *table);
 
 #endif

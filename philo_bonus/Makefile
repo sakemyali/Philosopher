@@ -6,15 +6,16 @@
 #    By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/06 00:50:41 by mosakura          #+#    #+#              #
-#    Updated: 2026/12/06 00:53:47 by mosakura         ###   ########.fr        #
+#    Updated: 2026/12/06 00:58:12 by mosakura         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = philo_bonus
 
 SRCS = ./src/main_bonus.c ./src/parsing_bonus.c ./src/init_bonus.c \
+	./src/dinner_bonus.c ./src/process_bonus.c ./src/routine_bonus.c \
 	./src/clean_bonus.c ./src/error_bonus.c ./utils/ft_atol_bonus.c \
-	./utils/utils_bonus.c ./utils/sem_bonus.c
+	./utils/utils_bonus.c ./utils/sem_bonus.c ./utils/write_bonus.c
 
 OBJS = $(SRCS:.c=.o)
 
