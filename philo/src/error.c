@@ -6,12 +6,12 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 16:25:55 by mosakura          #+#    #+#             */
-/*   Updated: 2026/11/20 15:30:52 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:09:04 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/philo.h"
-#include "../include/philo.h"
+#include "../include/error_mutex.h"
 
 void	mutex_error(int status, t_opcode opcode)
 {

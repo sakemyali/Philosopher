@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:25:24 by mosakura          #+#    #+#             */
-/*   Updated: 2026/05/18 17:44:29 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:09:04 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,9 +97,9 @@ struct s_table
 };
 
 void		error_message(char *error);
-const char	input_validation(const char *str);
-inline bool		is_space(char c);
-inline bool		is_digit(char c);
+const char	*input_validation(const char *str);
+bool		is_space(char c);
+bool		is_digit(char c);
 long		ft_atol(const char *str);
 void		mutex_error(int status, t_opcode opcode);
 void		ft_thread(pthread_t *thread, void *(*foo)(void *), void *data,

@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 13:12:26 by mosakura          #+#    #+#             */
-/*   Updated: 2026/11/20 15:30:49 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:09:04 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-const char input_validation(const char *str)
+const char	*input_validation(const char *str)
 {
     size_t      len;
     const char  *n;
@@ -22,9 +22,9 @@ const char input_validation(const char *str)
     len = 0;
     while (is_space(*str))
         str++;
-    if (str == '+')
+    if (*str == '+')
         str++;
-    else if (str == '-')
+    else if (*str == '-')
         error_message("Please only use positive numbers.\n");
     if (!is_digit(*str))
         error_message("Invalid intput, please enter valid digits.\n");

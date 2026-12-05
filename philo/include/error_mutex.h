@@ -6,14 +6,14 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 20:53:24 by mosakura          #+#    #+#             */
-/*   Updated: 2026/05/15 20:57:35 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:09:04 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef ERROR_MUTEX_H
 # define ERROR_MUTEX_H
 
-# include <error.h>
+# include <errno.h>
 
 void	handle_einval(t_opcode opcode);
 void	handle_eagain(t_opcode opcode);

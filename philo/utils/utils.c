@@ -6,18 +6,18 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:56:40 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 16:42:03 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:09:04 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/philo.h"
 
-inline bool	is_digit(char c)
+bool	is_digit(char c)
 {
     return (c >= '0' && c <= '9');
 }
 
-inline bool	is_space(char c)
+bool	is_space(char c)
 {
     return ((c >= 9 && c <= 13) || c == 32);
 }
