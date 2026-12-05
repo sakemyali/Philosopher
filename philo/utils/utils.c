@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:56:40 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 23:11:16 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:16:09 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,18 @@
 
 bool	is_digit(char c)
 {
-    return (c >= '0' && c <= '9');
+	return (c >= '0' && c <= '9');
 }
 
 bool	is_space(char c)
 {
-    return ((c >= 9 && c <= 13) || c == 32);
+	return ((c >= 9 && c <= 13) || c == 32);
 }
 
-void spin_lock(t_table *table)
+void	spin_lock(t_table *table)
 {
-    while (!get_bool(&table->table_mutex, &table->all_threads_ready))
-        ;
+	while (!get_bool(&table->table_mutex, &table->all_threads_ready))
+		;
 }
 
 long	get_time(t_time_code time_code)

@@ -6,31 +6,31 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:25:24 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 00:01:46 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:16:09 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PHILO_H
 # define PHILO_H
 
-# include <stdio.h> //printf
-# include <unistd.h> // usleep, fork
-# include <stdlib.h> //malloc, free
-# include <pthread.h> //mutex, threads
-# include <sys/time.h> //gettimeofday
+# include <stdio.h>
+# include <unistd.h>
+# include <stdlib.h>
+# include <pthread.h>
+# include <sys/time.h>
 # include <stdbool.h>
-# include <limits.h> //INTMAX
-# include <errno.h> //EINVAL
+# include <limits.h>
+# include <errno.h>
 
-# define RST  "\033[0m"		/* reset */
-# define BBLK "\033[1;30m"  /* bold black   */
-# define BRED "\033[1;31m"  /* bold red     */
-# define BGRN "\033[1;32m"  /* bold green   */
-# define BYEL "\033[1;33m"  /* bold yellow  */
-# define BBLU "\033[1;34m"  /* bold blue    */
-# define BMAG "\033[1;35m"  /* bold magenta */
-# define BCYN "\033[1;36m"  /* bold cyan    */
-# define BWHT "\033[1;37m"  /* bold white   */
+# define RST "\033[0m"
+# define BBLK "\033[1;30m"
+# define BRED "\033[1;31m"
+# define BGRN "\033[1;32m"
+# define BYEL "\033[1;33m"
+# define BBLU "\033[1;34m"
+# define BMAG "\033[1;35m"
+# define BCYN "\033[1;36m"
+# define BWHT "\033[1;37m"
 
 # define DEBUG_MODE 0
 

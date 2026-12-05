@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 16:07:21 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 00:01:46 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:16:09 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ static void	assign_fork(t_philo *philo, t_fork *forks, int position)
 		philo->fork1 = &forks[position];
 		philo->fork2 = &forks[(position + 1) % philo_n];
 	}
-
 }
 
 static int	philo_init(t_table *table)
