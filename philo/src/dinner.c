@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/16 21:43:53 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 16:42:03 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:52:46 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	*simulation(void *data)
 
 void	start_dinner(t_table *table)
 {
-	size_t	i;
+	long	i;
 
 	i = -1;
 	if (table->n_limit_meals == 0)

@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 16:07:21 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 16:42:03 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:52:46 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,34 +33,33 @@ static void	assign_fork(t_philo *philo, t_fork *forks, int position)
 
 static void	philo_init(t_table *table)
 {
-	size_t	i;
+	long	i;
 	t_philo *philo;
 
-	i = 0;
-	while (i++ < table->philo_n)
+	i = -1;
+	while (++i < table->philo_n)
 	{
 		philo = table->philos + i;
 		philo->id = i + 1;
 		philo->full = false;
 		philo->meals_counter = 0;
 		philo->table = table;
-
-
+		assign_fork(philo, table->forks, i);
 	}
 }
 
 void	data_init(t_table *table)
 {
-	size_t	i;
+	long	i;
 
-	i = 0;
+	i = -1;
 	table->end_simulation = false;
 	table->all_threads_ready = false;
 	table->philos = (t_philo *)malloc(sizeof(t_philo) * table->philo_n);
 	ft_mutex(&table->table_mutex, INIT);
 	ft_mutex(&table->write_mutex, INIT);
 	table->forks = (t_fork *)malloc(sizeof(t_fork) * table->philo_n);
-	while (i++ < table->philo_n)
+	while (++i < table->philo_n)
 	{
 		ft_mutex(&table->forks[i].fork, INIT);
 		table->forks[i].fork_id = i;
