@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 00:53:47 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 00:53:47 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 01:02:05 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 int	data_init(t_table *table)
 {
+	table->philo.meal_sem = NULL;
 	table->forks = open_sem(SEM_FORKS, table->philo_n);
 	table->write_sem = open_sem(SEM_WRITE, 1);
 	table->take_sem = open_sem(SEM_TAKE, 1);

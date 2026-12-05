@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 00:50:41 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 00:58:12 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 01:02:05 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@
 # define SEM_FORKS "/philo_forks"
 # define SEM_WRITE "/philo_write"
 # define SEM_TAKE "/philo_take"
+# define SEM_MEAL "/philo_meal_"
 
 typedef enum e_opcode
 {
@@ -65,6 +66,8 @@ typedef struct s_philo
 	long		meals_counter;
 	bool		full;
 	long		last_meal_time;
+	sem_t		*meal_sem;
+	pthread_t	monitor;
 	t_table		*table;
 }				t_philo;
 
@@ -99,5 +102,6 @@ void		write_philo_status(t_philo_status status, t_philo *philo);
 void		eat(t_philo *philo);
 void		philo_process(t_table *table, int id);
 int			start_dinner(t_table *table);
+int			start_monitor(t_philo *philo);
 
 #endif
