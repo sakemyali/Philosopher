@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 00:58:12 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 01:25:11 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 02:40:36 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	de_synchronize_philos(t_philo *philo)
 		if (philo->id % 2 == 0)
 			ft_usleep(philo->table->time_to_eat / 2);
 	}
-	else
+	else if (philo->table->philo_n > 1)
 	{
 		if (philo->id % 2)
 			thinking(philo, true);
