@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 00:50:41 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 00:50:41 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:53:47 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,21 @@
 # include <sys/wait.h>
 # include <stdbool.h>
 # include <limits.h>
+# include <string.h>
 
 # define RST "\033[0m"
 # define BGRN "\033[1;32m"
+
+# define SEM_FORKS "/philo_forks"
+# define SEM_WRITE "/philo_write"
+# define SEM_TAKE "/philo_take"
+
+typedef enum e_opcode
+{
+	WAIT,
+	POST,
+	CLOSE,
+}			t_opcode;
 
 typedef enum e_time_code
 {
@@ -42,6 +54,10 @@ typedef struct s_table
 	long	time_to_eat;
 	long	time_to_sleep;
 	long	n_limit_meals;
+	pid_t	*pids;
+	sem_t	*forks;
+	sem_t	*write_sem;
+	sem_t	*take_sem;
 }			t_table;
 
 int			error_message(char *error);
@@ -52,5 +68,9 @@ long		ft_atol(const char *str);
 int			parse_input(t_table *table, char **argv);
 long		get_time(t_time_code time_code);
 void		ft_usleep(long usec);
+int			ft_sem(sem_t *sem, t_opcode opcode);
+sem_t		*open_sem(const char *name, unsigned int value);
+int			data_init(t_table *table);
+void		clean_table(t_table *table);
 
 #endif

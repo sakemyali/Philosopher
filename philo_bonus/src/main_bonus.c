@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 00:50:41 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 00:50:41 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:53:47 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,9 @@ int	main(int argc, char **argv)
 
 	if (argc == 5 || argc == 6)
 	{
-		if (parse_input(&table, argv))
+		if (parse_input(&table, argv) || data_init(&table))
 			return (1);
+		clean_table(&table);
 		return (0);
 	}
 	else
