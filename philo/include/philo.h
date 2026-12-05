@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:25:24 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 23:16:10 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:31:56 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@
 # define BMAG "\033[1;35m"  /* bold magenta */
 # define BCYN "\033[1;36m"  /* bold cyan    */
 # define BWHT "\033[1;37m"  /* bold white   */
+
+# define DEBUG_MODE 0
 
 typedef enum e_opcode
 {
@@ -70,15 +72,16 @@ typedef struct s_fork
 
 typedef struct s_philo
 {
-	int			id;
-	long		meals_counter;
-	bool		full;
-	long		last_meal_time;
-	t_fork		*fork1;
-	t_fork		*fork2;
-	pthread_t	thread_id;
-	t_table		*table;
-}				t_philo;
+	int				id;
+	long			meals_counter;
+	bool			full;
+	long			last_meal_time;
+	t_fork			*fork1;
+	t_fork			*fork2;
+	pthread_t		thread_id;
+	pthread_mutex_t	philo_mutex;
+	t_table			*table;
+}					t_philo;
 
 struct s_table
 {
@@ -117,5 +120,7 @@ long		get_time(t_time_code time_code);
 void		ft_usleep(long usec, t_table *table);
 void		write_philo_status(t_philo_status status, t_philo *philo,
 				bool debug);
+int			start_dinner(t_table *table);
+void		eat(t_philo *philo);
 
 #endif

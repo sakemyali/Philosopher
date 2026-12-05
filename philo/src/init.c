@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 16:07:21 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 22:58:46 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:31:56 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,10 @@ static void	assign_fork(t_philo *philo, t_fork *forks, int position)
 
 }
 
-static void	philo_init(t_table *table)
+static int	philo_init(t_table *table)
 {
-	long	i;
-	t_philo *philo;
+	long		i;
+	t_philo	*philo;
 
 	i = -1;
 	while (++i < table->philo_n)
@@ -45,7 +45,10 @@ static void	philo_init(t_table *table)
 		philo->meals_counter = 0;
 		philo->table = table;
 		assign_fork(philo, table->forks, i);
+		if (ft_mutex(&philo->philo_mutex, INIT))
+			return (1);
 	}
+	return (0);
 }
 
 int	data_init(t_table *table)
@@ -68,6 +71,5 @@ int	data_init(t_table *table)
 			return (1);
 		table->forks[i].fork_id = i;
 	}
-	philo_init(table);
-	return (0);
+	return (philo_init(table));
 }
