@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:25:29 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 00:01:46 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:08:38 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	main(int argc, char **argv)
 	else
 	{
 		error_message("Invalid arguments, follow the example:\n"
-			BGRN"./philo 200 800 800 [10]\n"RST);
+			BGRN"./philo 5 800 200 200 [7]"RST"\n");
 		return (1);
 	}
 	return (0);

@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 16:25:55 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 22:58:46 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:08:38 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,6 @@ int	mutex_error(int status, t_opcode opcode)
 
 int	error_message(char *error)
 {
-	printf("%s\n", error);
+	printf("%s", error);
 	return (1);
 }

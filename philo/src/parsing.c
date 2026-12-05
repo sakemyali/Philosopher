@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 13:12:26 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 23:01:33 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:08:38 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,17 @@ const char	*input_validation(const char *str)
 	else if (*str == '-')
 		return (input_error("Please only use positive numbers.\n"));
 	if (!is_digit(*str))
-		return (input_error("Invalid intput, please enter valid digits.\n"));
+		return (input_error("Invalid input, please enter valid digits.\n"));
 	n = str;
-	while (is_digit(*str++))
+	while (is_digit(*str))
+	{
+		str++;
 		len++;
+	}
+	while (is_space(*str))
+		str++;
+	if (*str)
+		return (input_error("Invalid input, please enter valid digits.\n"));
 	if (len > 10)
 		return (input_error("The value is too big to run.\n"));
 	return (n);
@@ -59,10 +66,12 @@ int	parse_input(t_table *table, char **argv)
 		|| parse_arg(argv[3], &table->time_to_eat, 1e3)
 		|| parse_arg(argv[4], &table->time_to_sleep, 1e3))
 		return (1);
+	if (table->philo_n == 0)
+		return (error_message("There must be at least one philosopher.\n"));
 	if (table->time_to_die < 6e4
 		|| table->time_to_eat < 6e4
 		|| table->time_to_sleep < 6e4)
-		return (error_message("Time values cannot be below 60ms"));
+		return (error_message("Time values cannot be below 60ms.\n"));
 	if (argv[5] && parse_arg(argv[5], &table->n_limit_meals, 1))
 		return (1);
 	return (0);
