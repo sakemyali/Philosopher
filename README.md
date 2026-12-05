@@ -1,115 +1,52 @@
 *This project has been created as part of the 42 curriculum by mosakura*
 
-# Philosophers Dining Problem
+# Philosophers
+
+<p align="center"><img src="assets/philo.gif" alt="philo and philo_bonus running in a terminal" width="760"></p>
 
 ## Description
 
-This project implements a solution to the classic **Dining Philosophers Problem**, a fundamental concurrency challenge in computer science. The problem demonstrates how to properly manage shared resources and synchronize multiple threads to prevent deadlocks and race conditions.
+The dining philosophers problem, solved twice:
 
-### Problem Overview
+- **`philo/`**: every philosopher is a thread and every fork is a mutex.
+- **`philo_bonus/`**: every philosopher is a process and the forks are one counting semaphore.
 
-In this scenario, multiple philosophers sit around a circular table with a bowl of spaghetti in the center and one fork placed between each pair of adjacent philosophers. Each philosopher needs to:
-1. **Think** for a certain amount of time
-2. **Eat** when they have access to two forks (one on each side)
-3. **Sleep** after eating
-
-The goal is to simulate this scenario using multithreading while ensuring no philosopher starves (i.e., no deadlock occurs) and proper synchronization of shared resources (the forks).
-
-### Learning Objectives
-
-- Understanding concurrent programming with POSIX threads (`pthread`)
-- Implementing mutex locks to protect shared resources
-- Avoiding deadlocks through proper synchronization strategies
-- Managing thread lifecycle and process timing
-- Working with system time functions for accurate event simulation
+Philosophers sit around a bowl of spaghetti and eat, sleep and think in turn. Eating takes two forks. The program logs every change of state and stops as soon as a philosopher dies, or once everyone has eaten the given number of meals.
 
 ## Instructions
-
-### Compilation
-
-To compile the project, navigate to the project directory and run:
 
 ```bash
 cd philo
 make
+./philo number_of_philosophers time_to_die time_to_eat time_to_sleep [number_of_times_each_philosopher_must_eat]
 ```
 
-This will generate an executable named `philo`.
+The bonus builds and runs the same way from `philo_bonus/` as `./philo_bonus`. Times are in milliseconds, 60 at least. Each output line reads `timestamp_in_ms philosopher action`.
 
-### Execution
+| Command | What happens |
+|---|---|
+| `./philo 5 800 200 200` | nobody dies |
+| `./philo 5 800 200 200 7` | stops once everyone has eaten 7 times |
+| `./philo 4 310 200 100` | a philosopher dies at 311 ms |
+| `./philo 1 800 200 200` | the only philosopher dies at 801 ms |
 
-Run the program with the following syntax:
+`make clean`, `make fclean` and `make re` work as usual.
 
-```bash
-./philo <number_of_philosophers> <time_to_die> <time_to_eat> <time_to_sleep> [number_of_times_each_philosopher_must_eat]
-```
+## How it works
 
-**Arguments:**
-- `number_of_philosophers` — The number of philosophers, and also the number of forks
-- `time_to_die` — Time in milliseconds after which a philosopher dies if they haven't eaten
-- `time_to_eat` — Time in milliseconds it takes a philosopher to eat
-- `time_to_sleep` — Time in milliseconds a philosopher sleeps after eating
-- `number_of_times_each_philosopher_must_eat` (optional) — If specified, the simulation ends once all philosophers have eaten this many times
+| | `philo` | `philo_bonus` |
+|---|---|---|
+| Philosopher | a thread | a process |
+| Forks | one mutex each; odd and even philosophers pick them up in opposite order, so no deadlock | one counting semaphore; a second semaphore makes picking up two forks one step |
+| Death check | the main thread checks everyone about every 0.5 ms | a monitor thread inside each process |
+| After a death | the death line ends the simulation inside the print lock | the process keeps the print semaphore and exits; the parent kills the others |
 
-**Example:**
-
-```bash
-./philo 5 800 200 200 7
-```
-
-This creates a simulation where:
-- Five philosophers sit at the table with five forks
-- Each philosopher dies if they don't eat within 800ms
-- Each meal takes 200ms
-- Each philosopher sleeps for 200ms after eating
-- The simulation ends once each philosopher has eaten 7 times
-
-### Cleaning Up
-
-To remove all compiled files and objects:
-
-```bash
-make clean
-```
-
-To remove all compiled files and the executable:
-
-```bash
-make fclean
-```
-
-To recompile from scratch:
-
-```bash
-make re
-```
-
-## Implementation Details
-
-The solution uses the following synchronization mechanisms:
-
-- **Threads**: Each philosopher runs in its own thread, and the main thread acts as the monitor
-- **Fork mutexes**: Each fork is protected by its own mutex
-- **Fork order**: Odd and even philosophers pick up their forks in opposite order, so a circular wait (deadlock) cannot happen
-- **Meal mutex**: Each philosopher has a mutex protecting the time of their last meal and whether they are full, read by the monitor
-- **Monitor**: Checks every philosopher about every 0.5 ms and prints the death within the 10 ms limit
-- **Write mutex**: Every log line is printed under one mutex, and the death message ends the simulation inside it, so no line can follow it
-- **Desynchronization**: With an even count, even philosophers start half a meal later; with an odd count, philosophers think for part of `2 * time_to_eat - time_to_sleep` so nobody grabs a fork before their turn
-- **System Time**: Uses `gettimeofday()` and a precise sleep that sleeps half of the remaining time, then waits out the last millisecond
+With an odd number of philosophers, each one thinks for part of `2 * time_to_eat - time_to_sleep` so nobody takes a fork before their turn. With an even number, even philosophers start half a meal late.
 
 ## Resources
 
-### Documentation
-- [POSIX Threads Documentation](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/pthread.h.html)
-- [pthread_mutex Tutorial](https://www.man7.org/linux/man-pages/man3/pthread_mutex_init.3p.html)
-- [The Dining Philosophers Problem - Wikipedia](https://en.wikipedia.org/wiki/Dining_philosophers_problem)
-- [42 School Curriculum Documentation](https://42.fr)
-
-### Related Articles
-- [Concurrency Control Mechanisms](https://en.wikipedia.org/wiki/Concurrency_control)
-- [Deadlock Detection and Prevention](https://en.wikipedia.org/wiki/Deadlock)
-- [Thread Synchronization Techniques](https://en.wikipedia.org/wiki/Synchronization_(computer_science))
-
-### AI Usage
-
-AI (Copilot) was used for the README.
+- [Dining philosophers problem](https://en.wikipedia.org/wiki/Dining_philosophers_problem)
+- [pthread.h](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/pthread.h.html)
+- [pthread_mutex_init(3p)](https://man7.org/linux/man-pages/man3/pthread_mutex_init.3p.html)
+- [sem_overview(7)](https://man7.org/linux/man-pages/man7/sem_overview.7.html)
+- [fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html)
