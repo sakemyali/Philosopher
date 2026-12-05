@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 01:02:05 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 01:02:05 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 01:30:09 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ static void	*monitor_philo(void *data)
 		if (elapsed > philo->table->time_to_die / 1e3)
 		{
 			write_philo_status(DIED, philo);
+			free(philo->table->pids);
 			exit(1);
 		}
 		usleep(500);
