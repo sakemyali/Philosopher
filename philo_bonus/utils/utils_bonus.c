@@ -1,0 +1,57 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils_bonus.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 00:50:41 by mosakura          #+#    #+#             */
+/*   Updated: 2026/12/06 00:50:41 by mosakura         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../include/philo_bonus.h"
+
+bool	is_digit(char c)
+{
+	return (c >= '0' && c <= '9');
+}
+
+bool	is_space(char c)
+{
+	return ((c >= 9 && c <= 13) || c == 32);
+}
+
+long	get_time(t_time_code time_code)
+{
+	struct timeval	timeval;
+
+	if (gettimeofday(&timeval, NULL))
+	{
+		error_message("gettimeofday failed.\n");
+		return (-1);
+	}
+	if (time_code == SECOND)
+		return (timeval.tv_sec + (timeval.tv_usec / 1e6));
+	else if (time_code == MILLISECOND)
+		return ((timeval.tv_sec * 1e3) + (timeval.tv_usec / 1e3));
+	else if (time_code == MICROSECOND)
+		return ((timeval.tv_sec * 1e6) + timeval.tv_usec);
+	error_message("Wrong input to gettime!\n");
+	return (-1);
+}
+
+void	ft_usleep(long usec)
+{
+	long	start;
+	long	remaining;
+
+	start = get_time(MICROSECOND);
+	remaining = usec;
+	while (remaining > 0)
+	{
+		if (remaining > 1e3)
+			usleep(remaining / 2);
+		remaining = usec - (get_time(MICROSECOND) - start);
+	}
+}
