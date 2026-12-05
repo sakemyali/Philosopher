@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 00:58:12 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 01:02:05 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 01:25:11 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,5 +34,37 @@ void	eat(t_philo *philo)
 		ft_sem(philo->meal_sem, WAIT);
 		philo->full = true;
 		ft_sem(philo->meal_sem, POST);
+	}
+}
+
+void	thinking(t_philo *philo, bool pre_simulation)
+{
+	long	t_eat;
+	long	t_sleep;
+	long	t_think;
+
+	if (!pre_simulation)
+		write_philo_status(THINKING, philo);
+	if (philo->table->philo_n % 2 == 0)
+		return ;
+	t_eat = philo->table->time_to_eat;
+	t_sleep = philo->table->time_to_sleep;
+	t_think = t_eat * 2 - t_sleep;
+	if (t_think < 0)
+		t_think = 0;
+	ft_usleep(t_think * 0.42);
+}
+
+void	de_synchronize_philos(t_philo *philo)
+{
+	if (philo->table->philo_n % 2 == 0)
+	{
+		if (philo->id % 2 == 0)
+			ft_usleep(philo->table->time_to_eat / 2);
+	}
+	else
+	{
+		if (philo->id % 2)
+			thinking(philo, true);
 	}
 }

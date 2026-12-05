@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 00:58:12 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 01:02:05 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 01:25:11 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ static void	philo_exit(t_table *table, int status)
 
 static void	dine(t_philo *philo)
 {
+	de_synchronize_philos(philo);
 	while (1)
 	{
 		eat(philo);
@@ -54,7 +55,7 @@ static void	dine(t_philo *philo)
 			break ;
 		write_philo_status(SLEEPING, philo);
 		ft_usleep(philo->table->time_to_sleep);
-		write_philo_status(THINKING, philo);
+		thinking(philo, false);
 	}
 }
 
