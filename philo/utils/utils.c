@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:56:40 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 23:01:33 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:11:16 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,25 +47,25 @@ long	get_time(t_time_code time_code)
 	return (-1);
 }
 
-void    ft_usleep(long usec, t_table *table)
+void	ft_usleep(long usec, t_table *table)
 {
-    long    start;
-    long    elapsed;
-    long    remaining;
+	long	start;
+	long	elapsed;
+	long	remaining;
 
-    start = get_time(MICROSECOND);
-    while(get_time(MICROSECOND) - start < usec)
-    {
-        if (simulation_end(table))
-            break;
-        elapsed = get_time(MICROSECOND) - start;
-        remaining = usec - elapsed;
-        if (remaining > 1e3)
-            u_sleep(usec / 2);
-        else
-        {
-            while (get_time(MICROSECOND) - start < usec)
-                ;
-        }
-    }
+	start = get_time(MICROSECOND);
+	while (get_time(MICROSECOND) - start < usec)
+	{
+		if (simulation_end(table))
+			break ;
+		elapsed = get_time(MICROSECOND) - start;
+		remaining = usec - elapsed;
+		if (remaining > 1e3)
+			usleep(remaining / 2);
+		else
+		{
+			while (get_time(MICROSECOND) - start < usec)
+				;
+		}
+	}
 }

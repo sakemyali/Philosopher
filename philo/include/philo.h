@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:25:24 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 22:58:46 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:11:16 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,5 +114,6 @@ void		set_long(pthread_mutex_t *mutex, long *dst, long value);
 bool		simulation_end(t_table *table);
 void		spin_lock(t_table *table);
 long		get_time(t_time_code time_code);
+void		ft_usleep(long usec, t_table *table);
 
 #endif
