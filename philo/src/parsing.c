@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 13:12:26 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 17:09:04 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:01:33 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,40 +14,56 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-const char	*input_validation(const char *str)
+static const char	*input_error(char *error)
 {
-    size_t      len;
-    const char  *n;
-
-    len = 0;
-    while (is_space(*str))
-        str++;
-    if (*str == '+')
-        str++;
-    else if (*str == '-')
-        error_message("Please only use positive numbers.\n");
-    if (!is_digit(*str))
-        error_message("Invalid intput, please enter valid digits.\n");
-    n = str;
-    while (is_digit(*str++))
-        len++;
-    if (len > 10)
-        error_message("The value is too big to run.\n");
-    return (n);
+	error_message(error);
+	return (NULL);
 }
 
-void    parse_input(t_table *table, char **argv)
+const char	*input_validation(const char *str)
 {
-    table->philo_n = ft_atol(argv[1]);
-    table->time_to_die = ft_atol(argv[2]) * 1e3;
-    table->time_to_eat = ft_atol(argv[3]) * 1e3;
-    table->time_to_sleep = ft_atol(argv[4]) * 1e3;
-    if (table->time_to_die < 6e4
-        || table->time_to_eat < 6e4
-        || table->time_to_sleep < 6e4)
-        error_message("Time values cannot be below 60ms");
-    if (argv[5])
-        table->n_limit_meals = ft_atol(argv[5]);
-    else
-        table->n_limit_meals = -1;
+	size_t		len;
+	const char	*n;
+
+	len = 0;
+	while (is_space(*str))
+		str++;
+	if (*str == '+')
+		str++;
+	else if (*str == '-')
+		return (input_error("Please only use positive numbers.\n"));
+	if (!is_digit(*str))
+		return (input_error("Invalid intput, please enter valid digits.\n"));
+	n = str;
+	while (is_digit(*str++))
+		len++;
+	if (len > 10)
+		return (input_error("The value is too big to run.\n"));
+	return (n);
+}
+
+static int	parse_arg(const char *str, long *dst, long scale)
+{
+	*dst = ft_atol(str);
+	if (*dst < 0)
+		return (1);
+	*dst *= scale;
+	return (0);
+}
+
+int	parse_input(t_table *table, char **argv)
+{
+	table->n_limit_meals = -1;
+	if (parse_arg(argv[1], &table->philo_n, 1)
+		|| parse_arg(argv[2], &table->time_to_die, 1e3)
+		|| parse_arg(argv[3], &table->time_to_eat, 1e3)
+		|| parse_arg(argv[4], &table->time_to_sleep, 1e3))
+		return (1);
+	if (table->time_to_die < 6e4
+		|| table->time_to_eat < 6e4
+		|| table->time_to_sleep < 6e4)
+		return (error_message("Time values cannot be below 60ms"));
+	if (argv[5] && parse_arg(argv[5], &table->n_limit_meals, 1))
+		return (1);
+	return (0);
 }

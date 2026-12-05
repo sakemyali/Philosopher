@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 16:07:21 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 22:52:46 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:58:46 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static void	philo_init(t_table *table)
 	}
 }
 
-void	data_init(t_table *table)
+int	data_init(t_table *table)
 {
 	long	i;
 
@@ -56,13 +56,18 @@ void	data_init(t_table *table)
 	table->end_simulation = false;
 	table->all_threads_ready = false;
 	table->philos = (t_philo *)malloc(sizeof(t_philo) * table->philo_n);
-	ft_mutex(&table->table_mutex, INIT);
-	ft_mutex(&table->write_mutex, INIT);
 	table->forks = (t_fork *)malloc(sizeof(t_fork) * table->philo_n);
+	if (!table->philos || !table->forks)
+		return (error_message("Memory allocation failed.\n"));
+	if (ft_mutex(&table->table_mutex, INIT)
+		|| ft_mutex(&table->write_mutex, INIT))
+		return (1);
 	while (++i < table->philo_n)
 	{
-		ft_mutex(&table->forks[i].fork, INIT);
+		if (ft_mutex(&table->forks[i].fork, INIT))
+			return (1);
 		table->forks[i].fork_id = i;
 	}
 	philo_init(table);
+	return (0);
 }

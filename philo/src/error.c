@@ -6,17 +6,17 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 16:25:55 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 17:09:04 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:58:46 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/philo.h"
 #include "../include/error_mutex.h"
 
-void	mutex_error(int status, t_opcode opcode)
+int	mutex_error(int status, t_opcode opcode)
 {
 	if (status == 0)
-		return ;
+		return (0);
 	if (status == EINVAL)
 		handle_einval(opcode);
 	else if (status == EAGAIN)
@@ -31,10 +31,11 @@ void	mutex_error(int status, t_opcode opcode)
 		handle_edeadlk(opcode);
 	else if (status == ESRCH)
 		handle_esrch(opcode);
+	return (1);
 }
 
-void    error_message(char *error) //fix exit issues
+int	error_message(char *error)
 {
-    printf("%s\n", error);
-    exit(1);
+	printf("%s\n", error);
+	return (1);
 }

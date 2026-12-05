@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:56:40 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 17:09:04 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:01:33 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,20 +28,23 @@ void spin_lock(t_table *table)
         ;
 }
 
-long    get_time(t_time_code time_code)
+long	get_time(t_time_code time_code)
 {
-    struct timeval  timeval;
-    if (gettimeofday(&timeval, NULL))
-        error_message("gettimeofday failed.\n");
-    if (time_code == SECOND)
-        return (timeval.tv_sec + (timeval.tv_usec / 1e6));
-    else if (time_code == MILLISECOND)
-        return ((timeval.tv_sec * 1e3) + (timeval.tv_usec / 1e3));
-    else if (time_code == MICROSECOND)
-        return ((timeval.tv_sec * 1e6) + timeval.tv_usec);
-    else
-        error_message("Wrong input to gettime!\n");
-    return (27);
+	struct timeval	timeval;
+
+	if (gettimeofday(&timeval, NULL))
+	{
+		error_message("gettimeofday failed.\n");
+		return (-1);
+	}
+	if (time_code == SECOND)
+		return (timeval.tv_sec + (timeval.tv_usec / 1e6));
+	else if (time_code == MILLISECOND)
+		return ((timeval.tv_sec * 1e3) + (timeval.tv_usec / 1e3));
+	else if (time_code == MICROSECOND)
+		return ((timeval.tv_sec * 1e6) + timeval.tv_usec);
+	error_message("Wrong input to gettime!\n");
+	return (-1);
 }
 
 void    ft_usleep(long usec, t_table *table)

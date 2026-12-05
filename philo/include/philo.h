@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:25:24 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 17:09:04 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:58:46 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,17 +96,17 @@ struct s_table
 	t_philo			*philos;
 };
 
-void		error_message(char *error);
+int			error_message(char *error);
 const char	*input_validation(const char *str);
 bool		is_space(char c);
 bool		is_digit(char c);
 long		ft_atol(const char *str);
-void		mutex_error(int status, t_opcode opcode);
-void		ft_thread(pthread_t *thread, void *(*foo)(void *), void *data,
+int			mutex_error(int status, t_opcode opcode);
+int			ft_thread(pthread_t *thread, void *(*foo)(void *), void *data,
 				t_opcode opcode);
-void		ft_mutex(pthread_mutex_t *mutex, t_opcode opcode);
-void		parse_input(t_table *table, char **argv);
-void		data_init(t_table *table);
+int			ft_mutex(pthread_mutex_t *mutex, t_opcode opcode);
+int			parse_input(t_table *table, char **argv);
+int			data_init(t_table *table);
 void		set_bool(pthread_mutex_t *mutex, bool *dst, bool value);
 bool		get_bool(pthread_mutex_t *mutex, bool *value);
 long		get_long(pthread_mutex_t *mutex, long *value);

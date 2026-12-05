@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 17:57:46 by mosakura          #+#    #+#             */
-/*   Updated: 2026/05/15 18:19:47 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:58:46 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,14 @@ long	ft_atol(const char *str)
 
 	n = 0;
 	str = input_validation(str);
+	if (!str)
+		return (-1);
 	while (is_digit(*str))
 		n = (n * 10) + (*str++ - '0');
 	if (n > INT_MAX)
+	{
 		error_message("The value is too big to run.\n");
+		return (-1);
+	}
 	return (n);
 }
