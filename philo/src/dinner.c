@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/16 21:43:53 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 23:35:56 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:57:11 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ void	*simulation(void *data)
 
 	philo = (t_philo *)data;
 	spin_lock(philo->table);
+	de_synchronize_philos(philo);
 	while (!simulation_end(philo->table))
 	{
 		eat(philo);
@@ -25,8 +26,22 @@ void	*simulation(void *data)
 			break ;
 		write_philo_status(SLEEPING, philo, DEBUG_MODE);
 		ft_usleep(philo->table->time_to_sleep, philo->table);
-		write_philo_status(THINKING, philo, DEBUG_MODE);
+		thinking(philo, false);
 	}
+	return (NULL);
+}
+
+static void	*lone_philo(void *data)
+{
+	t_philo	*philo;
+
+	philo = (t_philo *)data;
+	spin_lock(philo->table);
+	ft_mutex(&philo->fork1->fork, LOCK);
+	write_philo_status(TAKE_FIRST_FORK, philo, DEBUG_MODE);
+	while (!simulation_end(philo->table))
+		usleep(200);
+	ft_mutex(&philo->fork1->fork, UNLOCK);
 	return (NULL);
 }
 
@@ -72,7 +87,7 @@ int	start_dinner(t_table *table)
 		return (0);
 	else if (table->philo_n == 1)
 	{
-		if (create_philos(table, simulation))
+		if (create_philos(table, lone_philo))
 			return (1);
 	}
 	else if (create_philos(table, simulation))
