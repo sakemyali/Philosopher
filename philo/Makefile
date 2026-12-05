@@ -6,16 +6,16 @@
 #    By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 12:51:04 by mosakura          #+#    #+#              #
-#    Updated: 2026/12/05 23:31:56 by mosakura         ###   ########.fr        #
+#    Updated: 2026/12/05 23:35:56 by mosakura         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = philo
 
 SRCS = ./src/main.c ./src/parsing.c ./src/init.c ./src/dinner.c \
-	./src/routine.c ./src/error.c ./src/safe_error.c ./src/set_get.c \
-	./utils/ft_atol.c ./utils/mutex_err.c ./utils/mutex_err2.c \
-	./utils/utils.c ./utils/write.c
+	./src/routine.c ./src/monitor.c ./src/error.c ./src/safe_error.c \
+	./src/set_get.c ./utils/ft_atol.c ./utils/mutex_err.c \
+	./utils/mutex_err2.c ./utils/utils.c ./utils/write.c
 
 OBJS = $(SRCS:.c=.o)
 

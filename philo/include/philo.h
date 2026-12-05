@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:25:24 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 23:31:56 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:35:56 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,5 +122,6 @@ void		write_philo_status(t_philo_status status, t_philo *philo,
 				bool debug);
 int			start_dinner(t_table *table);
 void		eat(t_philo *philo);
+void		monitor_dinner(t_table *table);
 
 #endif

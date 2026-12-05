@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/16 21:43:53 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/05 23:31:56 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:35:56 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,5 +82,6 @@ int	start_dinner(t_table *table)
 	while (++i < table->philo_n)
 		table->philos[i].last_meal_time = table->start_simulation;
 	set_bool(&table->table_mutex, &table->all_threads_ready, true);
+	monitor_dinner(table);
 	return (join_philos(table, table->philo_n));
 }
