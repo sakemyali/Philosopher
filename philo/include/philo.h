@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:25:24 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 00:16:09 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 02:38:05 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ typedef struct s_fork
 {
 	pthread_mutex_t	fork;
 	int				fork_id;
-}				t_fork;
+}					t_fork;
 
 typedef struct s_philo
 {

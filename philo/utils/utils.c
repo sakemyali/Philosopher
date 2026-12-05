@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:56:40 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 00:43:00 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 02:38:05 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ bool	is_space(char c)
 void	spin_lock(t_table *table)
 {
 	while (!get_bool(&table->table_mutex, &table->all_threads_ready))
-		;
+		usleep(100);
 }
 
 long	get_time(t_time_code time_code)
