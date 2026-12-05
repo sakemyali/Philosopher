@@ -6,7 +6,7 @@
 /*   By: mosakura <mosakura@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 17:56:40 by mosakura          #+#    #+#             */
-/*   Updated: 2026/12/06 00:16:09 by mosakura         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:43:00 by mosakura         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,9 @@ void	ft_usleep(long usec, t_table *table)
 			break ;
 		elapsed = get_time(MICROSECOND) - start;
 		remaining = usec - elapsed;
-		if (remaining > 1e3)
+		if (remaining > 2e4)
+			usleep(1e4);
+		else if (remaining > 1e3)
 			usleep(remaining / 2);
 		else
 		{
