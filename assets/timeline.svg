@@ -1,0 +1,147 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='610' viewBox='0 0 1000 610'>
+<rect width='1000' height='610' rx='10' fill='#ffffff'/>
+<text x='56' y='40' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='22' fill='#1f2328' font-weight='600'>$ ./philo 5 800 200 200 3</text>
+<text x='42' y='80' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#57606a' text-anchor='end'>1</text>
+<rect x='56.0' y='58' width='228.9' height='30' fill='#c9ced6'/>
+<rect x='284.9' y='58' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='399.1' y='58' width='114.2' height='30' fill='#4a7fc1'/>
+<rect x='513.3' y='58' width='48.0' height='30' fill='#c9ced6'/>
+<rect x='561.2' y='58' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='675.4' y='58' width='114.2' height='30' fill='#4a7fc1'/>
+<rect x='789.6' y='58' width='66.2' height='30' fill='#c9ced6'/>
+<rect x='855.8' y='58' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='169.7' y='88' width='2' height='7' fill='#1f2328'/>
+<rect x='283.9' y='88' width='2' height='7' fill='#1f2328'/>
+<rect x='560.2' y='88' width='2' height='7' fill='#1f2328'/>
+<rect x='560.2' y='88' width='2' height='7' fill='#1f2328'/>
+<rect x='836.6' y='88' width='2' height='7' fill='#1f2328'/>
+<rect x='854.8' y='88' width='2' height='7' fill='#1f2328'/>
+<text x='42' y='122' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#57606a' text-anchor='end'>2</text>
+<rect x='56.0' y='100' width='0.6' height='30' fill='#c9ced6'/>
+<rect x='56.6' y='100' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='170.7' y='100' width='114.2' height='30' fill='#4a7fc1'/>
+<rect x='284.9' y='100' width='114.2' height='30' fill='#c9ced6'/>
+<rect x='399.1' y='100' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='513.3' y='100' width='114.2' height='30' fill='#4a7fc1'/>
+<rect x='627.5' y='100' width='48.0' height='30' fill='#c9ced6'/>
+<rect x='675.4' y='100' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='55.6' y='130' width='2' height='7' fill='#1f2328'/>
+<rect x='55.6' y='130' width='2' height='7' fill='#1f2328'/>
+<rect x='398.1' y='130' width='2' height='7' fill='#1f2328'/>
+<rect x='398.1' y='130' width='2' height='7' fill='#1f2328'/>
+<rect x='674.4' y='130' width='2' height='7' fill='#1f2328'/>
+<rect x='674.4' y='130' width='2' height='7' fill='#1f2328'/>
+<text x='42' y='164' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#57606a' text-anchor='end'>3</text>
+<rect x='56.0' y='142' width='114.7' height='30' fill='#c9ced6'/>
+<rect x='170.7' y='142' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='284.9' y='142' width='114.2' height='30' fill='#4a7fc1'/>
+<rect x='399.1' y='142' width='114.2' height='30' fill='#c9ced6'/>
+<rect x='513.3' y='142' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='627.5' y='142' width='114.2' height='30' fill='#4a7fc1'/>
+<rect x='741.6' y='142' width='48.0' height='30' fill='#c9ced6'/>
+<rect x='789.6' y='142' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='169.7' y='172' width='2' height='7' fill='#1f2328'/>
+<rect x='169.7' y='172' width='2' height='7' fill='#1f2328'/>
+<rect x='446.1' y='172' width='2' height='7' fill='#1f2328'/>
+<rect x='512.3' y='172' width='2' height='7' fill='#1f2328'/>
+<rect x='788.6' y='172' width='2' height='7' fill='#1f2328'/>
+<rect x='788.6' y='172' width='2' height='7' fill='#1f2328'/>
+<text x='42' y='206' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#57606a' text-anchor='end'>4</text>
+<rect x='56.0' y='184' width='0.6' height='30' fill='#c9ced6'/>
+<rect x='56.6' y='184' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='170.7' y='184' width='114.2' height='30' fill='#4a7fc1'/>
+<rect x='284.9' y='184' width='48.0' height='30' fill='#c9ced6'/>
+<rect x='332.9' y='184' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='447.1' y='184' width='114.2' height='30' fill='#4a7fc1'/>
+<rect x='561.2' y='184' width='66.2' height='30' fill='#c9ced6'/>
+<rect x='627.5' y='184' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='55.6' y='214' width='2' height='7' fill='#1f2328'/>
+<rect x='55.6' y='214' width='2' height='7' fill='#1f2328'/>
+<rect x='331.9' y='214' width='2' height='7' fill='#1f2328'/>
+<rect x='331.9' y='214' width='2' height='7' fill='#1f2328'/>
+<rect x='626.5' y='214' width='2' height='7' fill='#1f2328'/>
+<rect x='626.5' y='214' width='2' height='7' fill='#1f2328'/>
+<text x='42' y='248' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#57606a' text-anchor='end'>5</text>
+<rect x='56.0' y='226' width='114.7' height='30' fill='#c9ced6'/>
+<rect x='170.7' y='226' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='284.9' y='226' width='114.2' height='30' fill='#4a7fc1'/>
+<rect x='399.1' y='226' width='48.0' height='30' fill='#c9ced6'/>
+<rect x='447.1' y='226' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='561.2' y='226' width='114.2' height='30' fill='#4a7fc1'/>
+<rect x='675.4' y='226' width='66.2' height='30' fill='#c9ced6'/>
+<rect x='741.6' y='226' width='114.2' height='30' fill='#e8a33d'/>
+<rect x='103.0' y='256' width='2' height='7' fill='#1f2328'/>
+<rect x='169.7' y='256' width='2' height='7' fill='#1f2328'/>
+<rect x='446.1' y='256' width='2' height='7' fill='#1f2328'/>
+<rect x='446.1' y='256' width='2' height='7' fill='#1f2328'/>
+<rect x='722.4' y='256' width='2' height='7' fill='#1f2328'/>
+<rect x='740.6' y='256' width='2' height='7' fill='#1f2328'/>
+<line x1='56' y1='268' x2='970' y2='268' stroke='#8c959f'/>
+<line x1='56.0' y1='268' x2='56.0' y2='273' stroke='#8c959f'/>
+<text x='56.0' y='294' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>0</text>
+<line x1='170.2' y1='268' x2='170.2' y2='273' stroke='#8c959f'/>
+<text x='170.2' y='294' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>200</text>
+<line x1='284.4' y1='268' x2='284.4' y2='273' stroke='#8c959f'/>
+<text x='284.4' y='294' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>400</text>
+<line x1='398.5' y1='268' x2='398.5' y2='273' stroke='#8c959f'/>
+<text x='398.5' y='294' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>600</text>
+<line x1='512.7' y1='268' x2='512.7' y2='273' stroke='#8c959f'/>
+<text x='512.7' y='294' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>800</text>
+<line x1='626.9' y1='268' x2='626.9' y2='273' stroke='#8c959f'/>
+<text x='626.9' y='294' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>1000</text>
+<line x1='741.1' y1='268' x2='741.1' y2='273' stroke='#8c959f'/>
+<text x='741.1' y='294' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>1200</text>
+<line x1='855.3' y1='268' x2='855.3' y2='273' stroke='#8c959f'/>
+<text x='855.3' y='294' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>1400</text>
+<text x='970' y='294' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='end'>ms</text>
+<text x='56' y='340' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='22' fill='#1f2328' font-weight='600'>$ ./philo 4 310 200 100</text>
+<text x='42' y='380' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#57606a' text-anchor='end'>1</text>
+<rect x='56.0' y='358' width='2.9' height='30' fill='#c9ced6'/>
+<rect x='58.9' y='358' width='587.8' height='30' fill='#e8a33d'/>
+<rect x='646.7' y='358' width='293.9' height='30' fill='#4a7fc1'/>
+<rect x='940.6' y='358' width='29.4' height='30' fill='#c9ced6'/>
+<rect x='57.9' y='388' width='2' height='7' fill='#1f2328'/>
+<rect x='57.9' y='388' width='2' height='7' fill='#1f2328'/>
+<text x='42' y='422' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#57606a' text-anchor='end'>2</text>
+<rect x='56.0' y='400' width='590.7' height='30' fill='#c9ced6'/>
+<rect x='646.7' y='400' width='323.3' height='30' fill='#e8a33d'/>
+<rect x='645.7' y='430' width='2' height='7' fill='#1f2328'/>
+<rect x='645.7' y='430' width='2' height='7' fill='#1f2328'/>
+<text x='42' y='464' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#57606a' text-anchor='end'>3</text>
+<rect x='56.0' y='442' width='587.8' height='30' fill='#e8a33d'/>
+<rect x='643.8' y='442' width='293.9' height='30' fill='#4a7fc1'/>
+<rect x='937.7' y='442' width='32.3' height='30' fill='#c9ced6'/>
+<rect x='55.0' y='472' width='2' height='7' fill='#1f2328'/>
+<rect x='55.0' y='472' width='2' height='7' fill='#1f2328'/>
+<text x='42' y='506' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#57606a' text-anchor='end'>4</text>
+<rect x='56.0' y='484' width='590.7' height='30' fill='#c9ced6'/>
+<rect x='646.7' y='484' width='323.3' height='30' fill='#e8a33d'/>
+<rect x='642.8' y='514' width='2' height='7' fill='#1f2328'/>
+<rect x='645.7' y='514' width='2' height='7' fill='#1f2328'/>
+<line x1='970.0' y1='354' x2='970.0' y2='518' stroke='#cf222e' stroke-width='2'/>
+<circle cx='970.0' cy='457.0' r='11' fill='#cf222e'/>
+<path d='M965.0,452.0 L975.0,462.0 M975.0,452.0 L965.0,462.0' stroke='#fff' stroke-width='2.5'/>
+<text x='958.0' y='340' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#cf222e' text-anchor='end'>311 3 died</text>
+<line x1='56' y1='526' x2='970' y2='526' stroke='#8c959f'/>
+<line x1='56.0' y1='526' x2='56.0' y2='531' stroke='#8c959f'/>
+<text x='56.0' y='552' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>0</text>
+<line x1='202.9' y1='526' x2='202.9' y2='531' stroke='#8c959f'/>
+<text x='202.9' y='552' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>50</text>
+<line x1='349.9' y1='526' x2='349.9' y2='531' stroke='#8c959f'/>
+<text x='349.9' y='552' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>100</text>
+<line x1='496.8' y1='526' x2='496.8' y2='531' stroke='#8c959f'/>
+<text x='496.8' y='552' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>150</text>
+<line x1='643.8' y1='526' x2='643.8' y2='531' stroke='#8c959f'/>
+<text x='643.8' y='552' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>200</text>
+<line x1='790.7' y1='526' x2='790.7' y2='531' stroke='#8c959f'/>
+<text x='790.7' y='552' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='middle'>250</text>
+<text x='970' y='552' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='18' fill='#57606a' text-anchor='end'>ms</text>
+<rect x='56' y='567' width='20' height='20' fill='#e8a33d'/>
+<text x='84' y='584' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#1f2328'>eating</text>
+<rect x='206' y='567' width='20' height='20' fill='#4a7fc1'/>
+<text x='234' y='584' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#1f2328'>sleeping</text>
+<rect x='371' y='567' width='20' height='20' fill='#c9ced6'/>
+<text x='399' y='584' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#1f2328'>thinking / waiting</text>
+<rect x='641' y='567' width='3' height='20' fill='#1f2328'/>
+<text x='657' y='584' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='20' fill='#1f2328'>has taken a fork</text>
+</svg>
